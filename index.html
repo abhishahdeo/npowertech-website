@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nitesh Powertech Pvt Ltd | Solar EPC & Engineering</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap');
+        :root { --apple-blue: #0071e3; --apple-gray: #f5f5f7; }
+        body { font-family: 'Inter', -apple-system, sans-serif; background-color: #fff; color: #1d1d1f; scroll-behavior: smooth; }
+        .glass-nav { background: rgba(255, 255, 255, 0.72); backdrop-filter: saturate(180%) blur(20px); border-bottom: 1px solid rgba(0,0,0,0.08); }
+        .hero-gradient { background: radial-gradient(circle at center, rgba(0,113,227,0.05) 0%, #ffffff 100%); }
+        .india-svg-bg { fill: #f5f5f7; stroke: #d2d2d7; stroke-width: 0.5; }
+        .map-marker { fill: var(--apple-blue); filter: drop-shadow(0 0 8px var(--apple-blue)); animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { r: 3; opacity: 1; } 100% { r: 10; opacity: 0; } }
+        .client-logo { filter: grayscale(100%); transition: all 0.5s ease; opacity: 0.6; }
+        .client-logo:hover { filter: grayscale(0%); opacity: 1; transform: scale(1.05); }
+        [x-cloak] { display: none !important; }
+    </style>
+</head>
+<body x-data="siteApp()" x-init="init()">
+    <nav class="fixed w-full z-[100] glass-nav">
+        <div class="max-w-[1200px] mx-auto px-6 h-14 flex justify-between items-center">
+            <div class="font-bold text-lg tracking-tight uppercase" x-text="general.companyName"></div>
+            <div class="hidden md:flex space-x-8 text-[12px] font-medium text-gray-500 uppercase tracking-widest">
+                <a href="#services" class="hover:text-black transition">Services</a>
+                <a href="#projects" class="hover:text-black transition">Projects</a>
+                <a href="#gallery" class="hover:text-black transition">Gallery</a>
+                <a href="#contact" class="hover:text-black transition">Contact</a>
+            </div>
+            <a href="mailto:info@npowertech.in" class="bg-black text-white px-5 py-2 rounded-full text-[11px] font-bold uppercase tracking-wider transition hover:bg-gray-800 shadow-lg">Contact Us</a>
+        </div>
+    </nav>
+
+    <section class="relative h-screen flex items-center justify-center hero-gradient overflow-hidden">
+        <div class="relative z-10 text-center px-6">
+            <h2 class="text-blue-600 font-bold tracking-[0.2em] mb-6 uppercase text-sm" x-text="general.heroSub"></h2>
+            <h1 class="text-6xl md:text-9xl font-bold tracking-tight leading-[0.9] mb-10" x-html="general.heroTitle"></h1>
+            <p class="text-xl md:text-2xl text-gray-500 max-w-3xl mx-auto mb-12 font-light leading-relaxed" x-text="general.heroDesc"></p>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                <a href="#projects" class="px-10 py-4 bg-[#0071e3] text-white rounded-full font-bold text-lg hover:bg-blue-600 transition shadow-xl">Explore Projects</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 bg-black text-white" id="stats-trigger">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-20">
+            <div class="text-center">
+                <div class="text-8xl font-bold tracking-tighter text-blue-500 mb-4">
+                    <span class="count-up" :data-target="stats.power">0</span><span class="text-4xl ml-2">kW</span>
+                </div>
+                <div class="text-gray-500 font-bold uppercase tracking-[0.3em] text-xs">Solar Power Plants</div>
+            </div>
+            <div class="text-center">
+                <div class="text-8xl font-bold tracking-tighter text-blue-500 mb-4">
+                    <span class="count-up" :data-target="stats.water">0</span><span class="text-4xl ml-2">Lakh L</span>
+                </div>
+                <div class="text-gray-500 font-bold uppercase tracking-[0.3em] text-xs">Solar Water Heating</div>
+            </div>
+            <div class="text-center">
+                <div class="text-8xl font-bold tracking-tighter text-blue-500 mb-4">
+                    <span class="count-up" :data-target="stats.projects">0</span><span class="text-4xl ml-2">+</span>
+                </div>
+                <div class="text-gray-500 font-bold uppercase tracking-[0.3em] text-xs">Successful Projects</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-bold tracking-tight mb-20">Specialized <br><span class="text-gray-400">Core Services.</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <template x-for="service in services" :key="service.id">
+                    <div class="p-10 bg-[#f5f5f7] rounded-[40px] transition hover:shadow-2xl hover:-translate-y-2 duration-500 group">
+                        <div class="w-16 h-16 bg-blue-600 rounded-2xl flex items-center justify-center text-white text-2xl mb-8 group-hover:scale-110 transition">
+                            <i :class="service.icon"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-4" x-text="service.title"></h3>
+                        <p class="text-gray-500 leading-relaxed" x-text="service.desc"></p>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="py-32 bg-[#f5f5f7]">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="text-5xl font-bold tracking-tight mb-10">Our Operational <br><span class="text-gray-400">Footprint in India.</span></h2>
+                <div class="grid grid-cols-1 gap-4 max-h-[400px] overflow-y-auto pr-4">
+                    <template x-for="loc in locations" :key="loc.id">
+                        <div class="p-6 bg-white rounded-2xl border border-gray-100 flex justify-between items-center shadow-sm">
+                            <span class="font-bold text-lg" x-text="loc.name"></span>
+                            <span class="text-xs text-blue-600 font-black uppercase tracking-widest">Active Site</span>
+                        </div>
+                    </template>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-[50px] shadow-2xl relative flex justify-center">
+                <svg viewBox="0 0 612 792" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                    <path class="india-svg-bg" d="M312,68c-5,0-15,10-20,15s-10,20-15,25s-15,10-25,5s-30-15-40-10s-20,15-20,25s5,30,10,40s15,25,10,40s-20,30-25,45s-5,40,5,55s25,30,40,30s40-10,55-15s35-5,50,5s30,25,30,45s-10,45-15,65s-15,50-10,70s25,40,40,60s30,50,25,75s-25,50-40,65s-30,40-20,60s35,40,55,30s40-30,55-50s35-40,55-45s40,5,55,20s20,35,15,55s-20,45-25,65s5,45,25,55s50,10,70,0s35-30,40-55s0-50-10-75s-25-50-30-75s5-50,25-65s50-20,70-15s35,25,40,50s0,55-15,75l-5,5l10,10l40-40c10-10,15-25,10-40s-25-30-40-45s-25-35-15-55s35-40,60-45s50,10,70,30s30,50,20,75s-40,50-55,75s-15,60,10,85s70,50,100,45s50-40,45-80s-40-75-65-105s-55-60-55-95s30-70,70-90s90-20,120,20s40,90,10,140" transform="scale(0.5) translate(100, 50)"/>
+                    <template x-for="loc in locations">
+                        <g><circle :cx="getMapX(loc.lng)" :cy="getMapY(loc.lat)" r="6" class="map-marker" /></g>
+                    </template>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 bg-white border-y">
+        <div class="max-w-7xl mx-auto px-6 flex flex-wrap justify-center gap-16 items-center">
+            <template x-for="client in clients" :key="client.id">
+                <img :src="client.logo" class="client-logo h-12 object-contain">
+            </template>
+        </div>
+    </section>
+
+    <section id="gallery" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <h2 class="text-5xl font-bold tracking-tight mb-16">Portfolio.</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <template x-for="img in gallery" :key="img.id">
+                    <div class="group relative aspect-[4/5] overflow-hidden rounded-[40px] shadow-xl bg-gray-100">
+                        <img :src="img.url" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110">
+                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-10">
+                            <p class="text-white text-xl font-bold" x-text="img.title"></p>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-[#f5f5f7] py-32">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <h2 class="text-6xl md:text-8xl font-bold tracking-tighter mb-16">Build with <br><span class="text-gray-400" x-text="general.companyName"></span></h2>
+            <p class="text-2xl text-gray-500 mb-2 font-light" x-text="general.email"></p>
+            <p class="text-gray-400 uppercase tracking-widest text-sm mb-16" x-text="general.address"></p>
+            <div class="text-[10px] text-gray-400 font-bold uppercase tracking-[0.5em]">
+                © <span x-text="new Date().getFullYear()"></span> ALL RIGHTS RESERVED.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function siteApp() {
+            return {
+                general: { companyName: 'Nitesh Powertech', heroTitle: 'Clean Energy.', email: 'info@npowertech.in' },
+                stats: { power: 0, water: 0, projects: 0 },
+                locations: [], services: [], clients: [], gallery: [],
+                init() {
+                    const saved = localStorage.getItem('np_full_v2');
+                    if (saved) Object.assign(this, JSON.parse(saved));
+                    this.$nextTick(() => { this.initAnimations(); });
+                },
+                getMapX(lng) { return (lng - 68) * (612 / (97 - 68)); },
+                getMapY(lat) { return (37 - lat) * (792 / (37 - 8)); },
+                initAnimations() {
+                    gsap.registerPlugin(ScrollTrigger);
+                    document.querySelectorAll('.count-up').forEach(el => {
+                        const target = parseFloat(el.getAttribute('data-target'));
+                        gsap.to(el, { innerText: target, duration: 3, snap: { innerText: 1 }, scrollTrigger: { trigger: "#stats-trigger", start: "top 80%" } });
+                    });
+                }
+            }
+        }
+    </script>
+</body>
+</html>
